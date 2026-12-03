@@ -1,0 +1,11 @@
+{
+    "keys": [
+        {
+            "kty": "RSA",
+            "use": "sig",
+            "kid": "auth-service-key-1",
+            "n": "ANO_BMGOVii_InLnFLwU9VGxd2S4cqGooN4Uz55t8cXBwuqQcZ9fi3oFephFWa09jc0uond1ecqFM5UIAoHGLQj7pJqt1H1aI_jtstNPQ-mmogxg2Pm_eyUH1zBkkrG0TSYV3cCgz05nUWx51bz9QWBy3wDMbzRzoUQFK9FUdBQ1R1YL_IsHoPdl8aa3QdRljQv3Mn4ky74HxQaTEi9JRh0YqUQIv7NhC5PRp0Wx9QswBZj8fgXn3NPiMDbVGSmNfLoLq5wRHIDw_9_iNUKH-1vUm8VKZKyb1raGwkS4qVpdHP6qj3N_A8kxB9ZM49UpLDsHVQiuE2vr_kHAxrzJNZk",
+            "e": "AQAB"
+        }
+    ]
+}

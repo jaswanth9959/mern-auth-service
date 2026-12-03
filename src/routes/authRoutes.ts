@@ -21,6 +21,8 @@ import loginValidator from "../validators/login-validator.ts";
 import { CredentialService } from "../services/CredentialService.ts";
 import authenticate from "../middlewares/authenticate.ts";
 import { AuthRequest } from "../types/index.ts";
+import validateRefreshToken from "../middlewares/validateRefreshToken.ts";
+import parseRefreshToken from "../middlewares/parseRefreshToken.ts";
 
 const router = express.Router();
 //tables in db
@@ -53,6 +55,21 @@ router.post(
 
 router.get("/self", authenticate, (req: Request, res: Response) =>
     authController.self(req as AuthRequest, res),
+);
+
+router.post(
+    "/refresh",
+    validateRefreshToken,
+    (req: Request, res: Response, next: NextFunction) =>
+        authController.refresh(req as AuthRequest, res, next),
+);
+
+router.post(
+    "/logout",
+    authenticate,
+    parseRefreshToken,
+    (req: Request, res: Response, next: NextFunction) =>
+        authController.logout(req as AuthRequest, res, next),
 );
 
 export default router;

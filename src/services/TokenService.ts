@@ -27,6 +27,7 @@ export class TokenService {
             algorithm: "RS256",
             issuer: "auth-service",
             expiresIn: "1h",
+            keyid: "auth-service-key-1",
         });
         return accessToken;
     }
@@ -50,5 +51,9 @@ export class TokenService {
         });
 
         return newRefreshToken;
+    }
+
+    async deleteRefreshToken(tokenId: number) {
+        return this.refreshTokenRepository.delete({ id: tokenId });
     }
 }

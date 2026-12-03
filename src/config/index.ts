@@ -3,7 +3,7 @@ import path from "node:path";
 
 dotenv.config({
     quiet: true,
-    path: path.join(__dirname, `../../.env.${process.env.NODE_ENV}`),
+    path: path.join(__dirname, `../../.env.${process.env.NODE_ENV || "dev"}`),
 });
 
 const {
