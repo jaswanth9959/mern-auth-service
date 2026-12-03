@@ -7,6 +7,11 @@ export interface Userdata {
     role: string;
 }
 
+export interface TenantData {
+    name: string;
+    address: string;
+}
+
 export interface RegisterRequest extends Request {
     body: Userdata;
 }
@@ -26,4 +31,8 @@ export type AuthCookie = {
 
 export interface IRefreshTokenPayload {
     id: string;
+}
+
+export interface TenantRequest extends Request {
+    body: TenantData;
 }

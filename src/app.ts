@@ -7,6 +7,7 @@ import express, {
 import type { HttpError } from "http-errors";
 import logger from "./config/logger.ts";
 import authRoutes from "./routes/authRoutes.ts";
+import tenantRoutes from "./routes/tenantRoutes.ts";
 import cookieParser from "cookie-parser";
 import path from "node:path";
 import fs from "node:fs";
@@ -35,6 +36,7 @@ app.get("/.well-known/jwks.json", (_req, res) => {
 });
 
 app.use("/auth", authRoutes);
+app.use("/tenant", tenantRoutes);
 
 // global error handler
 
