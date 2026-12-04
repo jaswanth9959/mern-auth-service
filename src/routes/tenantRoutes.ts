@@ -16,6 +16,8 @@ import logger from "../config/logger.ts";
 import authenticate from "../middlewares/authenticate.ts";
 import { TenantRequest } from "../types/index.ts";
 import tenantCreationValidator from "../validators/tenant-creation-validator.ts";
+import { canAccess } from "../middlewares/canAccess.ts";
+import { ROLES } from "../constants/index.ts";
 
 const router = express.Router();
 //tables in db
@@ -28,6 +30,7 @@ router.post(
     "/",
     tenantCreationValidator,
     authenticate,
+    canAccess([ROLES.ADMIN]),
     (req: Request, res: Response, next: NextFunction) =>
         tenantController.create(req as TenantRequest, res, next),
 );

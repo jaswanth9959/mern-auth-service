@@ -103,11 +103,28 @@ describe("POST /tenant", () => {
             const response = await request(app)
                 .post("/tenant")
                 .send(tenantData);
+            expect(response.statusCode).toBe(401);
             const tenantRepository = connection.getRepository(Tenant);
             const tenants = await tenantRepository.find();
 
             expect(tenants).toHaveLength(0);
-            expect(response.statusCode).toBe(401);
+        });
+        it("should return 403 if user is not ADMIN", async () => {
+            const tenantData = createTenantData();
+            const ManagerToken = jwks.token({
+                sub: "1",
+                role: ROLES.MANAGER,
+            });
+
+            const response = await request(app)
+                .post("/tenant")
+                .set("Cookie", [`accessToken=${ManagerToken};`])
+                .send(tenantData);
+            expect(response.statusCode).toBe(403);
+            const tenantRepository = connection.getRepository(Tenant);
+            const tenants = await tenantRepository.find();
+
+            expect(tenants).toHaveLength(0);
         });
     });
 
