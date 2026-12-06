@@ -1,6 +1,6 @@
 import type { Repository } from "typeorm";
-import { Tenant } from "../entities/Tenant.ts";
-import type { TenantData } from "../types/index.ts";
+import { Tenant } from "../entities/Tenant";
+import type { TenantData } from "../types/index";
 import createHttpError from "http-errors";
 
 export class TenantService {
@@ -26,5 +26,39 @@ export class TenantService {
             console.error("Database error:", err);
             throw createHttpError(500, "Unable to save tenant data");
         }
+    }
+
+    async findAll() {
+        return await this.tenantRepository.find();
+    }
+
+    async findTenantById(id: number) {
+        const tenant = await this.tenantRepository.findOne({
+            where: { id },
+        });
+
+        if (!tenant) {
+            throw createHttpError(404, "Tenant not found");
+        }
+
+        return tenant;
+    }
+
+    async updateTenant(id: number, data: Partial<TenantData>) {
+        const tenant = await this.findTenantById(id);
+
+        Object.assign(tenant, data);
+
+        return await this.tenantRepository.save(tenant);
+    }
+
+    async deleteTenant(id: number) {
+        const result = await this.tenantRepository.delete(id);
+
+        if (result.affected === 0) {
+            throw createHttpError(404, "Tenant not found");
+        }
+
+        return result;
     }
 }

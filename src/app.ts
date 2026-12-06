@@ -5,9 +5,10 @@ import express, {
     type Response,
 } from "express";
 import type { HttpError } from "http-errors";
-import logger from "./config/logger.ts";
-import authRoutes from "./routes/authRoutes.ts";
-import tenantRoutes from "./routes/tenantRoutes.ts";
+import logger from "./config/logger";
+import authRoutes from "./routes/authRoutes";
+import tenantRoutes from "./routes/tenantRoutes";
+import userRoutes from "./routes/userRoutes";
 import cookieParser from "cookie-parser";
 import path from "node:path";
 import fs from "node:fs";
@@ -36,7 +37,8 @@ app.get("/.well-known/jwks.json", (_req, res) => {
 });
 
 app.use("/auth", authRoutes);
-app.use("/tenant", tenantRoutes);
+app.use("/tenants", tenantRoutes);
+app.use("/users", userRoutes);
 
 // global error handler
 

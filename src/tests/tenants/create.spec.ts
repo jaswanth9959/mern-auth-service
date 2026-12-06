@@ -1,14 +1,14 @@
 import request from "supertest";
-import app from "../../app.ts";
+import app from "../../app";
 import type { DataSource } from "typeorm";
-import { AppDataSource } from "../../config/data-source.ts";
-import { User } from "../../entities/User.ts";
-import { RefreshToken } from "./../../entities/RefreshToken.ts";
-import { Tenant } from "../../entities/Tenant.ts";
+import { AppDataSource } from "../../config/data-source";
+import { User } from "../../entities/User";
+import { RefreshToken } from "./../../entities/RefreshToken";
+import { Tenant } from "../../entities/Tenant";
 import createJWKSMock from "mock-jwks";
-import { ROLES } from "../../constants/index.ts";
+import { ROLES } from "../../constants/index";
 
-describe("POST /tenant", () => {
+describe("POST /tenants", () => {
     let connection: DataSource;
     let jwks: ReturnType<typeof createJWKSMock>;
 
@@ -55,7 +55,7 @@ describe("POST /tenant", () => {
                 role: ROLES.ADMIN,
             });
             const response = await request(app)
-                .post("/tenant")
+                .post("/tenants")
                 .set("Cookie", [`accessToken=${accessToken};`])
                 .send(createTenantData());
 
@@ -63,13 +63,13 @@ describe("POST /tenant", () => {
             expect(response.headers["content-type"]).toContain("json");
         });
 
-        it("should return the newly created user ID", async () => {
+        it("should return the newly created tenant ID", async () => {
             const accessToken = jwks.token({
                 sub: "1",
                 role: ROLES.ADMIN,
             });
             const response = await request(app)
-                .post("/tenant")
+                .post("/tenants")
                 .set("Cookie", [`accessToken=${accessToken};`])
                 .send(createTenantData());
             const responseBody = response.body as { id: string };
@@ -85,7 +85,7 @@ describe("POST /tenant", () => {
             const tenantData = createTenantData();
 
             await request(app)
-                .post("/tenant")
+                .post("/tenants")
                 .set("Cookie", [`accessToken=${accessToken};`])
                 .send(tenantData);
 
@@ -101,7 +101,7 @@ describe("POST /tenant", () => {
             const tenantData = createTenantData();
 
             const response = await request(app)
-                .post("/tenant")
+                .post("/tenants")
                 .send(tenantData);
             expect(response.statusCode).toBe(401);
             const tenantRepository = connection.getRepository(Tenant);
@@ -117,7 +117,7 @@ describe("POST /tenant", () => {
             });
 
             const response = await request(app)
-                .post("/tenant")
+                .post("/tenants")
                 .set("Cookie", [`accessToken=${ManagerToken};`])
                 .send(tenantData);
             expect(response.statusCode).toBe(403);
@@ -142,7 +142,7 @@ describe("POST /tenant", () => {
             });
 
             const response = await request(app)
-                .post("/tenant")
+                .post("/tenants")
                 .set("Cookie", [`accessToken=${accessToken};`])
                 .send(tenantData);
 
@@ -174,7 +174,7 @@ describe("POST /tenant", () => {
             };
 
             const response = await request(app)
-                .post("/tenant")
+                .post("/tenants")
                 .set("Cookie", [`accessToken=${accessToken};`])
                 .send(tenantData);
 

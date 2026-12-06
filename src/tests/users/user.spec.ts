@@ -41,8 +41,15 @@ describe("GET /auth/self", () => {
 
     describe("Given all fields", () => {
         it("should return 200 and JSON response", async () => {
+            const data = await connection.getRepository(User).save({
+                firstName: "jay",
+                lastName: "Reddy",
+                email: "jay@gmail.com",
+                password: "secret123",
+                role: ROLES.CUSTOMER,
+            });
             const accessToken = jwks.token({
-                sub: "1",
+                sub: String(data.id),
                 role: ROLES.CUSTOMER,
             });
 

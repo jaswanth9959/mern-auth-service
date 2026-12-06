@@ -121,7 +121,7 @@ describe("POST /auth/login", () => {
             },
         ])("should return 400 for $field", async ({ payload }) => {
             const userData = {
-                ...createUserLoginData,
+                ...createUserLoginData(),
                 ...payload,
             };
 

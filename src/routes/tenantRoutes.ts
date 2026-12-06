@@ -4,20 +4,24 @@ import express, {
     type Response,
 } from "express";
 // controller
-import { TenantController } from "../controllers/TenantController.ts";
+import { TenantController } from "../controllers/TenantController";
 // services
-import { TenantService } from "../services/TenantService.ts";
+import { TenantService } from "../services/TenantService";
 //entity
-import { Tenant } from "../entities/Tenant.ts";
+import { Tenant } from "../entities/Tenant";
 //database connection
-import { AppDataSource } from "../config/data-source.ts";
+import { AppDataSource } from "../config/data-source";
 //logger
-import logger from "../config/logger.ts";
-import authenticate from "../middlewares/authenticate.ts";
-import { TenantRequest } from "../types/index.ts";
-import tenantCreationValidator from "../validators/tenant-creation-validator.ts";
-import { canAccess } from "../middlewares/canAccess.ts";
-import { ROLES } from "../constants/index.ts";
+import logger from "../config/logger";
+import authenticate from "../middlewares/authenticate";
+import {
+    TenantCreateRequest,
+    TenantIdRequest,
+    TenantUpdateRequest,
+} from "../types/index";
+import tenantCreationValidator from "../validators/tenant-creation-validator";
+import { canAccess } from "../middlewares/canAccess";
+import { ROLES } from "../constants/index";
 
 const router = express.Router();
 //tables in db
@@ -32,7 +36,37 @@ router.post(
     authenticate,
     canAccess([ROLES.ADMIN]),
     (req: Request, res: Response, next: NextFunction) =>
-        tenantController.create(req as TenantRequest, res, next),
+        tenantController.create(req as TenantCreateRequest, res, next),
+);
+
+router.get(
+    "/",
+    authenticate,
+    (req: Request, res: Response, next: NextFunction) =>
+        tenantController.getTenants(req, res, next),
+);
+
+router.get(
+    "/tenant",
+    authenticate,
+    (req: Request, res: Response, next: NextFunction) =>
+        tenantController.getTenantById(req as TenantIdRequest, res, next),
+);
+
+router.patch(
+    "/",
+    authenticate,
+    canAccess([ROLES.ADMIN]),
+    tenantCreationValidator,
+    (req: Request, res: Response, next: NextFunction) =>
+        tenantController.updateTenant(req as TenantUpdateRequest, res, next),
+);
+
+router.delete(
+    "/",
+    authenticate,
+    (req: Request, res: Response, next: NextFunction) =>
+        tenantController.deleteTenantById(req as TenantIdRequest, res, next),
 );
 
 export default router;

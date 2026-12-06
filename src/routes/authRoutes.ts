@@ -4,25 +4,25 @@ import express, {
     type Response,
 } from "express";
 // controller
-import { AuthController } from "../controllers/AuthControllers.ts";
+import { AuthController } from "../controllers/AuthControllers";
 // services
-import { UserService } from "../services/UserService.ts";
-import { TokenService } from "../services/TokenService.ts";
+import { UserService } from "../services/UserService";
+import { TokenService } from "../services/TokenService";
 //entity
-import { User } from "../entities/User.ts";
-import { RefreshToken } from "../entities/RefreshToken.ts";
+import { User } from "../entities/User";
+import { RefreshToken } from "../entities/RefreshToken";
 //database connection
-import { AppDataSource } from "../config/data-source.ts";
+import { AppDataSource } from "../config/data-source";
 //logger
-import logger from "../config/logger.ts";
+import logger from "../config/logger";
 //express-validator
-import registerValidator from "../validators/register-validator.ts";
-import loginValidator from "../validators/login-validator.ts";
-import { CredentialService } from "../services/CredentialService.ts";
-import authenticate from "../middlewares/authenticate.ts";
-import { AuthRequest } from "../types/index.ts";
-import validateRefreshToken from "../middlewares/validateRefreshToken.ts";
-import parseRefreshToken from "../middlewares/parseRefreshToken.ts";
+import registerValidator from "../validators/register-validator";
+import loginValidator from "../validators/login-validator";
+import { CredentialService } from "../services/CredentialService";
+import authenticate from "../middlewares/authenticate";
+import { AuthRequest } from "../types/index";
+import validateRefreshToken from "../middlewares/validateRefreshToken";
+import parseRefreshToken from "../middlewares/parseRefreshToken";
 
 const router = express.Router();
 //tables in db

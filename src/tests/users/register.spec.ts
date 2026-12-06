@@ -1,11 +1,11 @@
 import request from "supertest";
-import app from "../../app.ts";
+import app from "../../app";
 import type { DataSource } from "typeorm";
-import { AppDataSource } from "../../config/data-source.ts";
-import { User } from "../../entities/User.ts";
-import { ROLES } from "../../constants/index.ts";
-import { isJWT } from "../utils/index.ts";
-import { RefreshToken } from "./../../entities/RefreshToken.ts";
+import { AppDataSource } from "../../config/data-source";
+import { User } from "../../entities/User";
+import { ROLES } from "../../constants/index";
+import { isJWT } from "../utils/index";
+import { RefreshToken } from "./../../entities/RefreshToken";
 
 describe("POST /auth/register", () => {
     let connection: DataSource;
@@ -133,7 +133,9 @@ describe("POST /auth/register", () => {
 
             await request(app).post("/auth/register").send(userData);
 
-            const users = await connection.getRepository(User).find();
+            const users = await connection
+                .getRepository(User)
+                .find({ select: { password: true } });
 
             expect(users).toHaveLength(1);
 

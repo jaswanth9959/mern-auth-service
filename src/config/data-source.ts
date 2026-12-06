@@ -1,6 +1,6 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
-import { Config } from "./index.ts";
+import { Config } from "./index";
 
 function getEnv(key: string): string {
     const value = process.env[key];
@@ -21,7 +21,7 @@ export const AppDataSource = new DataSource({
     database: getEnv("DB_NAME"),
     synchronize: false,
     logging: false,
-    entities: ["src/entities/*.ts"],
-    migrations: ["src/migrations/*.ts"],
+    entities: ["src/entities/*.{ts,js}"],
+    migrations: ["src/migrations/*.{ts,js}"],
     subscribers: [],
 });

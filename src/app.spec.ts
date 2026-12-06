@@ -1,6 +1,6 @@
-import { calculateDiscount } from "./utils.ts";
+import { calculateDiscount } from "./utils";
 import request from "supertest";
-import app from "./app.ts";
+import app from "./app";
 describe("App", () => {
     it("should return correct discount", () => {
         const discount = calculateDiscount(100, 10);

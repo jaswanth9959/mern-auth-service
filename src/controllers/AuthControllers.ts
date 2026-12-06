@@ -1,13 +1,13 @@
 import type { NextFunction, Response } from "express";
-import type { AuthRequest, RegisterRequest } from "../types/index.ts";
-import { UserService } from "./../services/UserService.ts";
+import type { AuthRequest, RegisterUserRequest } from "../types/index";
+import { UserService } from "./../services/UserService";
 import type { Logger } from "winston";
-import { ROLES } from "../constants/index.ts";
+import { ROLES } from "../constants/index";
 import { validationResult } from "express-validator";
-import type { TokenService } from "../services/TokenService.ts";
+import type { TokenService } from "../services/TokenService";
 import type { JwtPayload } from "jsonwebtoken";
 import createHttpError from "http-errors";
-import { CredentialService } from "../services/CredentialService.ts";
+import { CredentialService } from "../services/CredentialService";
 
 export class AuthController {
     constructor(
@@ -16,7 +16,11 @@ export class AuthController {
         private tokenService: TokenService,
         private credentialService: CredentialService,
     ) {}
-    async register(req: RegisterRequest, res: Response, next: NextFunction) {
+    async register(
+        req: RegisterUserRequest,
+        res: Response,
+        next: NextFunction,
+    ) {
         const result = validationResult(req);
         if (!result.isEmpty()) {
             return res.status(400).json({ errors: result.array() });
@@ -72,7 +76,7 @@ export class AuthController {
         }
     }
 
-    async login(req: RegisterRequest, res: Response, next: NextFunction) {
+    async login(req: RegisterUserRequest, res: Response, next: NextFunction) {
         const result = validationResult(req);
         if (!result.isEmpty()) {
             return res.status(400).json({ errors: result.array() });
@@ -89,7 +93,8 @@ export class AuthController {
         //return the response
 
         try {
-            const user = await this.userService.findUserByEmail(email);
+            const user =
+                await this.userService.findUserByEmailWithPassword(email);
 
             if (!user) {
                 const error = createHttpError(

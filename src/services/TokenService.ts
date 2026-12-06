@@ -2,9 +2,9 @@ import createHttpError from "http-errors";
 import { sign, type JwtPayload } from "jsonwebtoken";
 import fs from "node:fs";
 import path from "node:path";
-import { Config } from "../config/index.ts";
-import { RefreshToken } from "../entities/RefreshToken.ts";
-import type { User } from "../entities/User.ts";
+import { Config } from "../config/index";
+import { RefreshToken } from "../entities/RefreshToken";
+import type { User } from "../entities/User";
 import type { Repository } from "typeorm";
 
 export class TokenService {
