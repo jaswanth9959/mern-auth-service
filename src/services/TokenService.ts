@@ -1,7 +1,5 @@
 import createHttpError from "http-errors";
 import { sign, type JwtPayload } from "jsonwebtoken";
-import fs from "node:fs";
-import path from "node:path";
 import { Config } from "../config/index";
 import { RefreshToken } from "../entities/RefreshToken";
 import type { User } from "../entities/User";
@@ -10,12 +8,15 @@ import type { Repository } from "typeorm";
 export class TokenService {
     constructor(private refreshTokenRepository: Repository<RefreshToken>) {}
     createAuthToken(payload: JwtPayload) {
-        let privateKey: Buffer;
+        let privateKey: string;
+
+        if (!Config.PRIVATE_KEY) {
+            const error = createHttpError(500, "Secrect_key is not set");
+            throw error;
+        }
 
         try {
-            privateKey = fs.readFileSync(
-                path.join(__dirname, "../../certs/privatekey.pem"),
-            );
+            privateKey = Config.PRIVATE_KEY;
         } catch {
             const error = createHttpError(
                 500,
