@@ -17,9 +17,31 @@ jobs:
               run: npm ci
             - name: Run eslint
               run: npm run lint:check
+            - name: Check Supabase connectivity
+              run: |
+                echo "Database host: $DB_HOST"
+                echo "Database port: $DB_PORT"
+
+                echo "IPv4 DNS lookup:"
+                getent ahostsv4 "$DB_HOST" || true
+
+                echo "IPv6 DNS lookup:"
+                getent ahostsv6 "$DB_HOST" || true
+
+                echo "Node.js DNS lookup:"
+                node -e "
+                  require('dns').promises.lookup(
+                    process.env.DB_HOST,
+                    { all: true }
+                  ).then(console.log).catch(console.error)
+                "
+              env:
+                DB_HOST: ${{ secrets.TEST_DB_HOST }}
+                DB_PORT: ${{ secrets.TEST_DB_PORT }}
             - name: Test and coverage
               run: npm run test
               env:
+                  NODE_OPTIONS: --dns-result-order=ipv4first
                   DB_HOST: ${{ secrets.TEST_DB_HOST }}
                   DB_PORT: ${{ secrets.TEST_DB_PORT }}
                   DB_USERNAME: ${{ secrets.TEST_DB_USERNAME }}
